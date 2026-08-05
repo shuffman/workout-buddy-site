@@ -58,9 +58,18 @@ would cost more than it saves. If a fourth site shows up, revisit.
 
 ## Domain
 
-`workout-buddy.me` — registered at DreamHost, DNS also at DreamHost. Apex
-`A`/`AAAA` records point at GitHub's Pages anycast addresses; `www` is a
-`CNAME` to `shuffman.github.io`.
+`workout-buddy.me` — **registered at DreamHost, DNS at Cloudflare**
+(`rene.ns.cloudflare.com` / `susan.ns.cloudflare.com`). Apex `A`/`AAAA` records
+point at GitHub's Pages anycast addresses; `www` is a `CNAME` to
+`shuffman.github.io`.
+
+DNS moved off DreamHost 2026-08-04 — their DNS API can't create zones for newly
+registered domains, and the panel step was the bottleneck. See
+[`odhllc-site`](https://github.com/shuffman/odhllc-site)'s README for the full
+reasoning.
+
+**All records must stay DNS-only (grey cloud)** — a proxied record breaks
+GitHub's HTTP-01 challenge and the certificate never issues.
 
 ## Related
 
