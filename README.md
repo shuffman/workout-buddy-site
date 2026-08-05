@@ -8,10 +8,26 @@ the iOS app, so editing a paragraph of copy doesn't touch the app's build.
 | Path | File | Used for |
 |---|---|---|
 | `/` | `site/index.html` | Landing page |
+| `/release-notes` | `site/release-notes.html` | Version history — **generated**, don't hand-edit |
 | `/privacy` | `site/privacy.html` | **App Store "Privacy Policy URL"** (required) |
 | `/support` | `site/support.html` | **App Store "Support URL"** (required) |
 
 Both required URLs are checked by App Review, so they must stay reachable.
+
+## Release notes are generated — don't hand-edit
+
+`site/release-notes.html` is built from `CHANGELOG.md` in the **app** repo
+(`~/Projects/workout-buddy`), which is the source of truth. **Re-run after every
+release**, in the same commit that bumps the version:
+
+```sh
+python3 scripts/gen_release_notes.py            # reads ../workout-buddy/CHANGELOG.md
+```
+
+Workout Buddy has no pre-1.0 history, so `COLLAPSE_BELOW` is `None` and every
+version is shown. The script is otherwise identical to the one in
+[`garage-buddy-site`](https://github.com/shuffman/garage-buddy-site), which
+documents the markdown subset it handles.
 
 ## Serving
 
