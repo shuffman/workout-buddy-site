@@ -19,9 +19,26 @@ Static files in `site/`, published to **GitHub Pages** by
 `.github/workflows/pages.yml` on every push to `main`. TLS is GitHub's
 (Let's Encrypt), issued automatically for the custom domain.
 
-`site/CNAME` pins the custom domain to `workout-buddy.me`. **Don't delete it** —
-GitHub rewrites the repo's Pages domain setting from this file on each deploy,
-so removing it unsets the custom domain.
+The custom domain (`workout-buddy.me`) lives in the **repo's Pages setting**,
+not in the repo contents:
+
+```sh
+gh api -X PUT repos/shuffman/workout-buddy-site/pages -f cname=workout-buddy.me
+```
+
+`site/CNAME` is kept as documentation and is **inert for Actions-based
+deploys** — verified 2026-08-05: three successful deploys with the file present
+left the Pages `cname` setting at `null` until it was set explicitly via the
+API. (The file *is* honoured by the legacy branch build, which is where the
+"just commit a CNAME" advice comes from.)
+
+### Switching off the legacy build
+
+This repo previously used the legacy branch build. Setting `build_type=workflow`
+once was **not** enough — the Jekyll builder still ran on the next push and
+served a default-theme page generated from `README.md`, 404ing every real page.
+Re-asserting `build_type=workflow` and re-running the workflow fixed it. If the
+site ever reverts to a themed README, that's the cause.
 
 Clean URLs work without configuration: Pages resolves `/privacy` to
 `privacy.html` on its own. The old `…/privacy.html` URLs still answer too, so
