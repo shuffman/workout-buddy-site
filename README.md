@@ -1,0 +1,51 @@
+# workout-buddy-site
+
+The public web pages for **Workout Buddy** — deliberately a separate repo from
+the iOS app, so editing a paragraph of copy doesn't touch the app's build.
+
+## Pages
+
+| Path | File | Used for |
+|---|---|---|
+| `/` | `site/index.html` | Landing page |
+| `/privacy` | `site/privacy.html` | **App Store "Privacy Policy URL"** (required) |
+| `/support` | `site/support.html` | **App Store "Support URL"** (required) |
+
+Both required URLs are checked by App Review, so they must stay reachable.
+
+## Serving
+
+Static files in `site/`, published to **GitHub Pages** by
+`.github/workflows/pages.yml` on every push to `main`. TLS is GitHub's
+(Let's Encrypt), issued automatically for the custom domain.
+
+`site/CNAME` pins the custom domain to `workout-buddy.me`. **Don't delete it** —
+GitHub rewrites the repo's Pages domain setting from this file on each deploy,
+so removing it unsets the custom domain.
+
+Clean URLs work without configuration: Pages resolves `/privacy` to
+`privacy.html` on its own. The old `…/privacy.html` URLs still answer too, so
+anything already pointing at them keeps working.
+
+**Pages cannot set HTTP headers** — no CSP, no `X-Frame-Options`. If those are
+ever required, Cloudflare Workers (`_headers` file) is the migration path.
+
+## Styling
+
+`site/style.css` is shared, byte-for-byte, with
+[`odhllc-site`](https://github.com/shuffman/odhllc-site) and
+[`garage-buddy-site`](https://github.com/shuffman/garage-buddy-site), except for
+the `--accent` custom property, which is orange here and blue there. Three
+copies of one small file is deliberate — a shared package for ~90 lines of CSS
+would cost more than it saves. If a fourth site shows up, revisit.
+
+## Domain
+
+`workout-buddy.me` — registered at DreamHost, DNS also at DreamHost. Apex
+`A`/`AAAA` records point at GitHub's Pages anycast addresses; `www` is a
+`CNAME` to `shuffman.github.io`.
+
+## Related
+
+- [`workout-buddy`](https://github.com/shuffman/workout-buddy) — the iOS app
+- [`odhllc-site`](https://github.com/shuffman/odhllc-site) — odhllc.com
