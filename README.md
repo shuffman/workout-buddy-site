@@ -74,6 +74,47 @@ anything already pointing at them keeps working.
 **Pages cannot set HTTP headers** — no CSP, no `X-Frame-Options`. If those are
 ever required, Cloudflare Workers (`_headers` file) is the migration path.
 
+## The wireframe hero
+
+`site/wireframe.js` runs **the app's own figure on the web**. It's a direct port
+of `WorkoutBuddy/StickFigure/StickFigureView.swift` and `Pose.swift`: the same
+segment lengths, the same world-space angle convention (0 = straight down,
+90 = toward the figure's front, 180 = up), the same smoothstep easing between
+keyframes, the same faded far-side limbs and front-on projection.
+
+It cycles Jumping Jacks → Squats → Push-Ups, three loops each.
+
+**The pose data is a hand-copied snapshot**, not generated. Parsing Swift for
+three stable, foundational moves would be more machinery than it's worth — but
+it does mean the copies can drift. If those exercises are ever re-authored,
+re-copy their `Keyframe` arrays from `ExerciseLibrary.swift` into the
+`EXERCISES` array, along with `standing` / `plankTop` if the base poses moved.
+
+One deliberate difference from the app: the SVG viewBox is taller than the unit
+square (`-2 -10 104 106`), because overhead reaches put the hands at
+`y ≈ -0.04` and a plain `0..100` box clips them.
+
+Reduced-motion users get a single held pose instead of the animation.
+
+## Screenshots — the biggest remaining gap
+
+There are currently **no photographic images on this site** — the wireframe is
+drawn, not captured. Real app screenshots would still add a lot.
+
+`.shots` styles are already in `style.css`. Export to `site/shots/` and add:
+
+```html
+<ul class="shots">
+  <li><img src="/shots/player.png" alt="The workout player mid-exercise, showing the timer">
+      <p class="shot-label">The player</p></li>
+</ul>
+```
+
+Worth exporting: **the player mid-workout** (timer, figure, controls — the
+screen you actually look at), **the home screen** (duration and intensity
+pickers), and **history**. One simulator device for all, 2x or 3x, alt text
+required.
+
 ## Styling
 
 `site/style.css` is shared, byte-for-byte, with
